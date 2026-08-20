@@ -1,4 +1,4 @@
-const repo = "richard-gordon-archive";
+const repo = "dick-gordon-archive";
 const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
 
 /** @type {import('next').NextConfig} */
