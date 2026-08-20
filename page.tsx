@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { ArchiveShell, RecordCard } from "./archive-shell";
+import { areas } from "./archive-data";
+
+const lenses = [
+  { n:"01", label:"Research", title:"Follow the questions", text:"Move through provisional fields of inquiry without confusing our public taxonomy with original folder order.", href:"/research" },
+  { n:"02", label:"Objects", title:"Read the evidence", text:"Treat drafts, notebooks, presentations, code, and publications as archival objects with provenance and access states.", href:"/explore" },
+  { n:"03", label:"People", title:"Trace collaboration", text:"Connect authors, collaborators, correspondents, and contributors only when relationships have been verified.", href:"/people" },
+  { n:"04", label:"Time", title:"See ideas develop", text:"Use chronology to understand how projects, versions, and scientific questions changed across a working life.", href:"/timeline" },
+  { n:"05", label:"Space", title:"Enter the Gordon Map", text:"Prototype a spatial research interface now; reserve WebXR for the point when the archival relationships are trustworthy.", href:"/gordon-map" },
+];
+
+export default function Home() {
+  return <ArchiveShell section="Home">
+    <section className="hero">
+      <div className="hero-copy">
+        <p className="eyebrow">Science · correspondence · working thought</p>
+        <h1>An archive of <em>living ideas.</em></h1>
+        <p className="lede">A scholarly portal into the research questions, collaborations, drafts, models, and intellectual pathways of scientist Richard Gordon.</p>
+        <div className="hero-actions"><Link className="button" href="/research">Explore the research</Link><Link className="button-secondary" href="/about">How the archive works</Link></div>
+        <p className="hero-note"><span>Prototype principle</span> The website interprets the archive; it never replaces the preserved originals.</p>
+      </div>
+      <div className="hero-visual" aria-label="Abstract, non-factual visualization of a research constellation">
+        <div className="visual-register"><span>INTERPRETIVE LAYER</span><b>RG / MAP STUDY 03</b></div>
+        <div className="orbital"/><i className="hero-node one"/><i className="hero-node two"/><i className="hero-node three"/><i className="hero-node four"/>
+        <span className="axis axis-x"/><span className="axis axis-y"/>
+        <p className="visual-label">Every verified object can become a point in a larger history of inquiry.</p>
+      </div>
+    </section>
+
+    <section className="stat-strip"><div className="stat"><b>12</b><span>Demonstration records</span></div><div className="stat"><b>07</b><span>Provisional research areas</span></div><div className="stat"><b>00</b><span>Real files ingested</span></div><div className="stat"><b>V3</b><span>Design prototype</span></div></section>
+
+    <section className="lens-section">
+      <div className="section-head lens-head"><div><p className="eyebrow">Five ways into the archive</p><h2>Not a folder tree. A set of scholarly lenses.</h2></div><p className="section-note">The same preserved object may be encountered through topic, person, chronology, collection, or spatial exploration.</p></div>
+      <div className="lens-grid">{lenses.map(lens=><Link className="lens-card" href={lens.href} key={lens.n}><span className="lens-number">{lens.n}</span><p>{lens.label}</p><h3>{lens.title}</h3><small>{lens.text}</small><b>Explore →</b></Link>)}</div>
+    </section>
+
+    <section className="section"><div className="section-head"><div><p className="eyebrow">Fields of inquiry</p><h2>Research across scales, systems, and disciplines.</h2></div><Link className="text-link" href="/research">All research areas →</Link></div><div className="area-grid">{areas.slice(0,4).map((area,index)=><Link href={`/research/${area.slug}`} className="area-card" data-tone={area.visualTone} key={area.slug}><span className="area-index">0{index+1}</span><p className="area-kicker">{area.kicker}</p><h3>{area.name}</h3><p>{area.description}</p><i/></Link>)}</div></section>
+
+    <section className="curator-band">
+      <div className="curator-index">RG<br/><span>ARCHIVE</span></div>
+      <div><p className="eyebrow">A three-layer archive</p><h2>Preserve. Describe. Interpret.</h2></div>
+      <div className="curator-copy"><p><b>01 — Preserve</b> Original files and their order remain untouched.</p><p><b>02 — Describe</b> Archival records document what can actually be established.</p><p><b>03 — Interpret</b> Curatorial context and spatial experiences sit visibly above that evidence.</p></div>
+    </section>
+
+    <section className="section"><div className="section-head"><div><p className="eyebrow">From the prototype catalog</p><h2>Objects retain their context.</h2></div><Link className="text-link" href="/explore">Browse all samples →</Link></div><div className="record-grid"><RecordCard id="RG-P0001"/><RecordCard id="RG-P0008"/><RecordCard id="RG-P0010"/></div></section>
+
+    <section className="principles"><div><p className="eyebrow">Archival commitments</p><h2>Evidence before interpretation.</h2></div><div className="principle-list"><div className="principle"><b>01</b><div><h3>Provenance over convenience</h3><p>Original context stays visible even when the public taxonomy changes.</p></div></div><div className="principle"><b>02</b><div><h3>Uncertainty is information</h3><p>Attribution and classification remain qualified until human review.</p></div></div><div className="principle"><b>03</b><div><h3>Access is deliberate</h3><p>Sensitive and private materials never become public by default.</p></div></div></div></section>
+  </ArchiveShell>;
+}

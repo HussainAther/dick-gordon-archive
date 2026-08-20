@@ -1,0 +1,3 @@
+import { ArchiveShell, PageIntro } from "../archive-shell";
+import { timeline } from "../archive-data";
+export default function TimelinePage(){return <ArchiveShell section="Timeline"><PageIntro eyebrow="Chronological interpretation" title="A working timeline" text="A demonstration structure for linking periods, people, events, and archival objects. Dates and descriptions shown here are placeholders."/><section className="timeline">{timeline.map(item=><article className="timeline-item" key={item.year}><span className="timeline-year">{item.year}</span><i className="timeline-marker"/><div><h2>{item.title}</h2><p>{item.text}</p></div></article>)}</section></ArchiveShell>}
