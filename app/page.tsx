@@ -2,6 +2,25 @@ import Link from "next/link";
 import { ArchiveShell, RecordCard } from "./archive-shell";
 import { areas } from "./archive-data";
 
+const repo = "dick-gordon-archive";
+const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
+const basePath = isGitHubActions ? `/${repo}` : "";
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  basePath,
+  assetPrefix: basePath,
+
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
+};
+
+export default nextConfig;
+
 const lenses = [
   { n:"01", label:"Research", title:"Follow the questions", text:"Explore provisional research themes while keeping the original archival order and provenance intact.", href:"/research" },
   { n:"02", label:"Objects", title:"Read the evidence", text:"Encounter drafts, notebooks, presentations, code, books, and publications as archival objects rather than anonymous files.", href:"/explore" },
@@ -28,11 +47,11 @@ export default function Home() {
         aria-label='Portrait of Dr. Richard "Dick" Gordon'
       >
         <div className="portrait-frame">
-          <img
-            src="/images/richard-gordon-portrait.jpeg"
-            alt='Portrait of Dr. Richard "Dick" Gordon'
-            className="portrait-image"
-          />
+        <img
+  src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/richard-gordon-portrait.jpeg`}
+  alt='Portrait of Dr. Richard "Dick" Gordon'
+  className="portrait-image"
+/>
         </div>
 
         <div className="portrait-caption">
