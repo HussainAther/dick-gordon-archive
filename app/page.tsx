@@ -29,7 +29,7 @@ export default function Home() {
       >
         <div className="portrait-frame">
           <img
-            src="/images/richard-gordon-portrait.jpeg"
+            src="/public/images/richard-gordon-portrait.jpeg"
             alt='Portrait of Dr. Richard "Dick" Gordon'
             className="portrait-image"
           />
