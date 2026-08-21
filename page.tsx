@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArchiveShell, RecordCard } from "./archive-shell";
 import { areas } from "./archive-data";
@@ -14,17 +15,39 @@ export default function Home() {
   return <ArchiveShell section="Home">
     <section className="hero">
       <div className="hero-copy">
-        <p className="eyebrow">Science · correspondence · working thought</p>
-        <h1>An archive of <em>living ideas.</em></h1>
-        <p className="lede">A scholarly portal into the research questions, collaborations, drafts, models, and intellectual pathways of scientist Richard Gordon.</p>
-        <div className="hero-actions"><Link className="button" href="/research">Explore the research</Link><Link className="button-secondary" href="/about">How the archive works</Link></div>
-        <p className="hero-note"><span>Prototype principle</span> The website interprets the archive; it never replaces the preserved originals.</p>
+        <p className="eyebrow">Remembering a scientist and collaborator</p>
+        <h1>
+          Dr. Richard <em>“Dick” Gordon</em>
+        </h1>
+        <p className="lede">
+          A growing memorial and scholarly archive preserving Richard Gordon’s
+          research, collaborations, working materials, and intellectual legacy.
+        </p>
+        <div className="hero-actions">
+          <Link className="button" href="/research">Explore his research</Link>
+          <Link className="button-secondary" href="/about">Remembering Dick</Link>
+        </div>
+        <p className="hero-note">
+          <span>Archive in development</span>
+          The website interprets the archive; it never replaces the preserved originals.
+        </p>
       </div>
-      <div className="hero-visual" aria-label="Abstract, non-factual visualization of a research constellation">
-        <div className="visual-register"><span>INTERPRETIVE LAYER</span><b>RG / MAP STUDY 03</b></div>
-        <div className="orbital"/><i className="hero-node one"/><i className="hero-node two"/><i className="hero-node three"/><i className="hero-node four"/>
-        <span className="axis axis-x"/><span className="axis axis-y"/>
-        <p className="visual-label">Every verified object can become a point in a larger history of inquiry.</p>
+
+      <div className="hero-portrait">
+        <div className="portrait-frame">
+          <Image
+            src="/images/richard-gordon-portrait.jpeg"
+            alt='Portrait of Dr. Richard "Dick" Gordon'
+            width={640}
+            height={640}
+            priority
+            className="portrait-image"
+          />
+        </div>
+        <div className="portrait-caption">
+          <span>RICHARD “DICK” GORDON</span>
+          <p>Scientist · author · collaborator</p>
+        </div>
       </div>
     </section>
 

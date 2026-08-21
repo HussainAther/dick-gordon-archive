@@ -216,3 +216,55 @@ footer{display:flex;justify-content:space-between;gap:35px;align-items:center;pa
   .record-masthead h1{font-size:48px}
   .record-state{grid-template-columns:1fr}
 }
+
+
+/* Memorial portrait hero */
+.hero-portrait {
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:1rem;
+  padding:clamp(28px,4vw,56px);
+  border-left:1px solid var(--line);
+  background:var(--paper-deep);
+}
+.portrait-frame {
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#e7ecee;
+}
+.portrait-image {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:cover;
+}
+.portrait-caption {
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  align-items:flex-start;
+  padding-top:.75rem;
+  border-top:1px solid var(--ink);
+}
+.portrait-caption span {
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.portrait-caption p {
+  margin:0;
+  color:var(--muted);
+  font:14px/1.4 "Source Serif 4",serif;
+  text-align:right;
+}
+
+@media(max-width:1050px){
+  .hero-portrait{border-left:0;border-top:1px solid var(--line)}
+}
+
+@media(max-width:720px){
+  .hero-portrait{padding:24px}
+  .portrait-caption{flex-direction:column}
+  .portrait-caption p{text-align:left}
+}
