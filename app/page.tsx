@@ -23,9 +23,23 @@ export default function Home() {
         </div>
         <p className="hero-note"><span>Archive in progress</span> The public site is being built carefully from preserved source material. Unverified details remain visibly provisional.</p>
       </div>
-      <aside className="portrait-placeholder" aria-label="Placeholder for a verified photograph of Dr. Richard Gordon">
-        <div className="portrait-frame"><span>RG</span><p>Verified photograph<br/>to be added</p></div>
-        <div className="portrait-caption"><b>Richard “Dick” Gordon</b><span>Scientist, author, collaborator</span><small>Dates and biographical details will be added from verified sources.</small></div>
+      <aside
+        className="portrait-placeholder"
+        aria-label='Portrait of Dr. Richard "Dick" Gordon'
+      >
+        <div className="portrait-frame">
+          <img
+            src="/images/richard-gordon-portrait.jpeg"
+            alt='Portrait of Dr. Richard "Dick" Gordon'
+            className="portrait-image"
+          />
+        </div>
+
+        <div className="portrait-caption">
+          <b>Richard “Dick” Gordon</b>
+          <span>Scientist, author, collaborator</span>
+          <small>Richard Gordon Digital Archive</small>
+        </div>
       </aside>
     </section>
 
