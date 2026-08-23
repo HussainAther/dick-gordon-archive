@@ -220,51 +220,68 @@ footer{display:flex;justify-content:space-between;gap:35px;align-items:center;pa
 
 /* Memorial portrait hero */
 .hero-portrait {
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  gap:1rem;
-  padding:clamp(28px,4vw,56px);
-  border-left:1px solid var(--line);
-  background:var(--paper-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(34px, 5vw, 76px);
+  border-left: 1px solid var(--line);
+  background: var(--forest);
+  color: #ece7dc;
 }
+
 .portrait-frame {
-  overflow:hidden;
-  border:1px solid var(--line);
-  background:#e7ecee;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.38);
 }
+
 .portrait-image {
-  display:block;
-  width:100%;
-  height:auto;
-  object-fit:cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
+
 .portrait-caption {
-  display:flex;
-  justify-content:space-between;
-  gap:1rem;
-  align-items:flex-start;
-  padding-top:.75rem;
-  border-top:1px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding-top: 20px;
 }
+
 .portrait-caption span {
-  font-size:.75rem;
-  font-weight:700;
-  letter-spacing:.12em;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
 }
+
 .portrait-caption p {
-  margin:0;
-  color:var(--muted);
-  font:14px/1.4 "Source Serif 4",serif;
-  text-align:right;
+  margin: 0;
+  color: #c8d0cc;
+  font: 14px/1.4 "Source Serif 4", serif;
+  text-align: right;
 }
 
-@media(max-width:1050px){
-  .hero-portrait{border-left:0;border-top:1px solid var(--line)}
+@media (max-width: 1050px) {
+  .hero-portrait {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 
-@media(max-width:720px){
-  .hero-portrait{padding:24px}
-  .portrait-caption{flex-direction:column}
-  .portrait-caption p{text-align:left}
+@media (max-width: 720px) {
+  .hero-portrait {
+    padding: 24px;
+  }
+
+  .portrait-caption {
+    flex-direction: column;
+  }
+
+  .portrait-caption p {
+    text-align: left;
+  }
 }
