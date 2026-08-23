@@ -11,8 +11,8 @@ const navigation = [
 export function ArchiveShell({ children, section }: { children: ReactNode; section?: string }) {
   return <div className="archive-site">
     <div className="prototype-bar">
-      <span>GITHUB PAGES PROTOTYPE · V4</span>
-      <p>No real archival files are connected. All catalog records remain demonstration metadata.</p>
+      <span>CURATORIAL BUILD · V4</span>
+      <p>Curatorial records are grounded in dated Ather–Gordon notes; Gordon originals still require item-level archival verification.</p>
     </div>
     <header className="site-header">
       <Link href="/" className="wordmark" aria-label="Richard Gordon Digital Archive home">
@@ -20,14 +20,14 @@ export function ArchiveShell({ children, section }: { children: ReactNode; secti
         <span className="wordmark-copy"><strong>Richard Gordon</strong><small>Digital Archive</small></span>
       </Link>
       <div className="header-right">
-        <p className="header-status"><i/> Prototype collection · human review first</p>
+        <p className="header-status"><i/> Curatorial evidence · human review first</p>
         <nav aria-label="Primary navigation">{navigation.map(([label, href]) => <Link key={href} href={href} className={section === label ? "active" : ""}>{label}</Link>)}</nav>
       </div>
     </header>
     <main>{children}</main>
     <footer>
-      <div><span className="monogram small">RG</span><p>Remembering Dr. Richard Gordon · an evolving memorial and scholarly digital archive.</p></div>
-      <p>Prototype metadata only · Provenance before publication · Human review expected</p>
+      <div><span className="monogram small">RG</span><p>A scholarly archive for the scientific work and intellectual legacy of Richard Gordon.</p></div>
+      <p>Notes-derived context · Provenance before publication · Human review expected</p>
     </footer>
   </div>;
 }
@@ -44,10 +44,10 @@ export function RecordCard({ id }: { id: string }) {
     <h3>{item.title}</h3>
     <p className="record-summary">{item.description}</p>
     <div className="tags">{item.topics.slice(0, 2).map(topic => <span key={topic}>{topic}</span>)}</div>
-    <div className="record-footer"><span>{item.sourceType === "MOCK" ? "Prototype source" : item.sourceType}</span><span className="record-link">Open record <b>↗</b></span></div>
+    <div className="record-footer"><span>{item.sourceType === "CURATORIAL_NOTES" ? "Curatorial notes" : item.sourceType}</span><span className="record-link">Open record <b>↗</b></span></div>
   </Link>;
 }
 
 export function PlaceholderIndex({ section, title, text }: { section: string; title: string; text: string }) {
-  return <ArchiveShell section={section}><PageIntro eyebrow="Prototype directory" title={title} text={text}/><section className="placeholder-panel"><p className="eyebrow">Information architecture preview</p><h2>This directory is intentionally lightweight.</h2><p>It establishes the route and visual hierarchy without asserting real archival facts. Records will appear here only after provenance, authorship, rights, and access review.</p><Link href="/explore" className="text-link">Explore the 12 demonstration records →</Link></section></ArchiveShell>;
+  return <ArchiveShell section={section}><PageIntro eyebrow="Archive directory" title={title} text={text}/><section className="placeholder-panel"><p className="eyebrow">Information architecture</p><h2>This directory is intentionally lightweight.</h2><p>It establishes the route and visual hierarchy while keeping notes-derived context distinct from item-level primary-source cataloging.</p><Link href="/explore" className="text-link">Explore the curatorial records →</Link></section></ArchiveShell>;
 }

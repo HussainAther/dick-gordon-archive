@@ -9,171 +9,98 @@ export type ResearchArea = {
   visualTone: "rust" | "forest" | "ochre" | "blue" | "rose" | "clay" | "violet";
 };
 
-export type Person = {
-  id: string;
-  name: string;
-  role: string;
-  note: string;
-  confidence: Confidence;
-};
-
-export type Work = {
-  id: string;
-  title: string;
-  creators: string[];
-  date: string;
-  type: string;
-  status: string;
-  topics: string[];
-  abstract: string;
-  attributionConfidence: Confidence;
-};
-
-export type SourceLocation = {
-  id: string;
-  label: string;
-  sourceType: "MOCK" | "LOCAL_EXTERNAL_DRIVE" | "GOOGLE_DRIVE";
-  originalPath: string;
-  sourceUrl?: string;
-  preservationNote: string;
-};
-
-export type Collection = {
-  id: string;
-  slug: string;
-  name: string;
-  description: string;
-  scopeNote: string;
-};
-
-export type ArchivalItem = {
-  id: string;
-  workId: string;
-  sourceId: string;
-  collectionIds: string[];
-  objectLabel: string;
-  evidenceNote: string;
-  interpretationNote: string;
-  relatedPeople: string[];
-  relatedWorks: string[];
-  access: AccessLevel;
-};
-
-export type ArchiveRecord = {
-  id: string;
-  workId: string;
-  title: string;
-  creators: string[];
-  date: string;
-  type: string;
-  status: string;
-  topics: string[];
-  description: string;
-  evidenceNote: string;
-  interpretationNote: string;
-  provenance: string;
-  originalSource: string;
-  sourceType: SourceLocation["sourceType"];
-  relatedPeople: string[];
-  relatedWorks: string[];
-  collectionIds: string[];
-  access: AccessLevel;
-  attributionConfidence: Confidence;
-};
+export type Person = { id: string; name: string; role: string; note: string; confidence: Confidence };
+export type Work = { id: string; title: string; creators: string[]; date: string; type: string; status: string; topics: string[]; abstract: string; attributionConfidence: Confidence };
+export type SourceLocation = { id: string; label: string; sourceType: "CURATORIAL_NOTES" | "LOCAL_EXTERNAL_DRIVE" | "GOOGLE_DRIVE"; originalPath: string; sourceUrl?: string; preservationNote: string };
+export type Collection = { id: string; slug: string; name: string; description: string; scopeNote: string };
+export type ArchivalItem = { id: string; workId: string; sourceId: string; collectionIds: string[]; objectLabel: string; evidenceNote: string; interpretationNote: string; relatedPeople: string[]; relatedWorks: string[]; access: AccessLevel };
+export type ArchiveRecord = { id: string; workId: string; title: string; creators: string[]; date: string; type: string; status: string; topics: string[]; description: string; evidenceNote: string; interpretationNote: string; provenance: string; originalSource: string; sourceType: SourceLocation["sourceType"]; relatedPeople: string[]; relatedWorks: string[]; collectionIds: string[]; access: AccessLevel; attributionConfidence: Confidence };
 
 export const areas: ResearchArea[] = [
-  { slug: "embryogenesis", name: "Embryogenesis", kicker: "Form, force & differentiation", description: "How living form emerges through cell behavior, physical constraints, and developmental processes.", visualTone: "rust" },
-  { slug: "origin-of-life", name: "Origin of Life", kicker: "Prebiotic systems & first organization", description: "Models and arguments concerning the transition from chemistry to organized living systems.", visualTone: "forest" },
-  { slug: "diatoms", name: "Diatoms", kicker: "Morphology, taxonomy & evolution", description: "Research materials concerned with diatom structure, classification, and biological significance.", visualTone: "ochre" },
-  { slug: "computed-tomography-imaging", name: "Computed Tomography & Imaging", kicker: "Reconstruction & image formation", description: "Computational approaches to tomography, reconstruction, and scientific imaging.", visualTone: "blue" },
-  { slug: "breast-cancer", name: "Breast Cancer", kicker: "Imaging & translational research", description: "Materials at the intersection of imaging physics, detection, and clinical translation.", visualTone: "rose" },
-  { slug: "public-health", name: "Public Health", kicker: "Institutions, policy & populations", description: "Research and commentary connecting science, health systems, and public decision-making.", visualTone: "clay" },
-  { slug: "mathematical-biology", name: "Mathematical Biology", kicker: "Models of living organization", description: "Mathematical and computational approaches to biological structure and change.", visualTone: "violet" },
+  { slug: "ct-art-mart", name: "CT, ART & MART", kicker: "Reconstruction across half a century", description: "Richard Gordon's long arc through algebraic reconstruction, MART, limited-view imaging, deconvolution, robotic X-ray vision, and late-career ray-by-ray CT.", visualTone: "blue" },
+  { slug: "development-differentiation", name: "Development & Differentiation", kicker: "Waves, genomes & embryonic form", description: "Differentiation waves, the hierarchical genome, cell-state transitions, bioelectricity, embryonic mechanics, and critiques or extensions of classical morphogenesis models.", visualTone: "rust" },
+  { slug: "origin-of-life", name: "Origin of Life & Homochirality", kicker: "Droplets, membranes & first organization", description: "Archaea-first ideas, shaped droplets, peptide anchors, hydrophobic mismatch, membrane rafts, L/D peptides, meteorites, and the emergence of homochirality.", visualTone: "forest" },
+  { slug: "diatoms", name: "Diatoms", kicker: "Morphology, motion & improbable questions", description: "Diatom morphology and morphogenesis, Bacillaria movement, branching, cloaking, possible light-pipe behavior, and proposed observational experiments.", visualTone: "ochre" },
+  { slug: "patterns-swarming", name: "Patterns, Swarming & Biological Form", kicker: "Fish, snails, coats & computation", description: "Schooling fish and swarming, snail-shell unrolling, animal pattern formation, injury recovery, and computational approaches to biological geometry.", visualTone: "violet" },
+  { slug: "breast-imaging-rbyrct", name: "Breast Imaging & RBYRCT", kicker: "Sparse, steerable & adaptive imaging", description: "Late-career work on ray-by-ray computed tomography, steerable X-rays, Janus-sphere concepts, dose reduction, adaptive acquisition, and early breast-tumor detection.", visualTone: "rose" },
+  { slug: "education-outreach", name: "Education & Outreach", kicker: "Books, teaching & scientific citizenship", description: "Books With Wings, science education, mentoring, interdisciplinary exchange, and educational ideas that carried science beyond the laboratory.", visualTone: "clay" },
+  { slug: "scientific-method", name: "Scientific Method & Working Practice", kicker: "Draw it. Simplify it. Test it.", description: "A curatorial lens on Gordon's recurring working habits: reduce problems, sketch geometry, build toy cases, test obvious predictions, write early, invite criticism, and preserve negative results.", visualTone: "blue" },
+  { slug: "unfinished-questions", name: "Unfinished Questions", kicker: "Problems left open on purpose", description: "A cabinet of research questions Gordon proposed, revisited, or hoped others would pursue—from blinking-bulb graphs to colonial diatoms and mixed-chirality peptides.", visualTone: "forest" },
 ];
 
 export const people: Person[] = [
-  { id: "P-RG", name: "Richard Gordon", role: "Archive subject", note: "The archive will distinguish verified authorship from files merely collected or received by Gordon.", confidence: "VERIFIED" },
-  { id: "P-A", name: "Collaborator A", role: "Placeholder collaborator", note: "Demonstration entity only; no real collaborator identity is asserted.", confidence: "UNVERIFIED" },
-  { id: "P-B", name: "Contributor B", role: "Placeholder contributor", note: "Demonstration entity used to test uncertain co-creation metadata.", confidence: "UNVERIFIED" },
-  { id: "P-C", name: "Researcher C", role: "Placeholder researcher", note: "Demonstration entity representing a person connected to collected material.", confidence: "UNVERIFIED" },
+  { id: "P-RG", name: "Richard (Dick) Gordon", role: "Archive subject · theoretical biologist", note: "Central subject of the archive. Authorship of individual archival objects must still be established item by item.", confidence: "VERIFIED" },
+  { id: "P-SHA", name: "Syed Hussain Ather", role: "Collaborator · curator of meeting notes", note: "Collaborated with Gordon on RBYRCT and other late-career projects; the current curatorial evidence layer is based substantially on dated meeting notes and correspondence preserved by Ather.", confidence: "VERIFIED" },
+  { id: "P-MMA", name: "Mohammad Majid al-Rifaie", role: "Computational modeling collaborator", note: "Appears repeatedly in 2024–2026 meeting notes concerning RBYRCT code validation, geometry, reconstruction tests, and manuscript development.", confidence: "VERIFIED" },
+  { id: "P-AK", name: "Alexander Konovalov", role: "CT / machine-learning collaborator", note: "Documented in meeting notes as a collaborator consulted on CT, line selection, reconstruction, and machine-learning questions.", confidence: "VERIFIED" },
+  { id: "P-VV", name: "Vitaly Vlasov", role: "Imaging collaborator", note: "Documented in the late-career RBYRCT collaboration network and manuscript discussions.", confidence: "VERIFIED" },
+  { id: "P-SL", name: "Savino Longo", role: "Origin-of-life collaborator", note: "Collaborated in discussions of homochirality, peptide-membrane interactions, physical modeling, and origin-of-life mechanisms.", confidence: "VERIFIED" },
+  { id: "P-CB", name: "Charles Breder", role: "Historical collaborator · schooling fish", note: "Gordon repeatedly recalled their correspondence and an early computational swarming/schooling-fish effort; surviving correspondence should be located and cataloged before stronger priority claims are made.", confidence: "PROVISIONAL" },
+  { id: "P-KL", name: "Kai Lu", role: "Developmental biology collaborator", note: "Coauthor with Gordon on stem-cell morphogenesis and differentiation-wave work referenced in the meeting notes.", confidence: "VERIFIED" },
+  { id: "P-JS", name: "Joseph Seckbach", role: "Editor · astrobiology collaborator", note: "Connected to Gordon's astrobiology and origin-of-life book projects, including edited series work.", confidence: "VERIFIED" },
 ];
 
 export const collections: Collection[] = [
-  { id: "C-WORKING", slug: "working-research", name: "Working Research", description: "Drafts, notebooks, calculations, diagrams, and intermediate research objects.", scopeNote: "Prototype collection; final membership will be assigned only after archival review." },
-  { id: "C-PUBLICATION", slug: "publication-pathways", name: "Publication Pathways", description: "Materials that may document movement from notes and drafts toward publication.", scopeNote: "Versions remain separate archival objects even when they represent the same intellectual work." },
-  { id: "C-COLLECTED", slug: "collected-literature", name: "Collected Literature", description: "Reference literature and received material that should not be mistaken for Gordon-authored work.", scopeNote: "Authorship and ownership are intentionally distinct in this collection." },
-  { id: "C-COMPUTATION", slug: "computational-materials", name: "Computational Materials", description: "Notebooks, code, models, and computational traces preserved as research process.", scopeNote: "Executable material will never be run automatically during archival ingestion." },
+  { id: "C-CT", slug: "ct-art-mart", name: "CT / ART / MART", description: "Reconstruction papers, algorithms, historical notes, code, diagrams, and later RBYRCT work considered as one long intellectual arc.", scopeNote: "Do not merge versions or infer authorship from possession; connect objects through relationships instead." },
+  { id: "C-DEV", slug: "development-differentiation", name: "Differentiation Waves & Hierarchical Genome", description: "Materials concerning differentiation waves, the hierarchical genome, bioelectricity, embryonic development, and stem-cell morphogenesis.", scopeNote: "Use publication records and source-file evidence to distinguish established results from working hypotheses." },
+  { id: "C-OOL", slug: "origin-life", name: "Origin of Life", description: "Books, manuscripts, simulations, correspondence, and questions around Archaea, droplets, membranes, chirality, peptide rafts, and prebiotic organization.", scopeNote: "Preserve speculative status explicitly; many late ideas were active hypotheses rather than settled conclusions." },
+  { id: "C-DIATOM", slug: "diatoms", name: "Diatoms", description: "Diatom morphology, behavior, imaging, simulation, and proposed observational experiments.", scopeNote: "Separate specimen images, received literature, Gordon-authored notes, and collaborative drafts." },
+  { id: "C-BREDER", slug: "breder-swarming", name: "Charles Breder & Schooling Fish", description: "A target collection for correspondence, notes, simulations, and recollections concerning schooling fish and early swarming models.", scopeNote: "Historical-priority claims remain provisional until correspondence and dated technical evidence are located." },
+  { id: "C-EDU", slug: "education-outreach", name: "Education & Outreach", description: "Books With Wings, teaching ideas, mentoring, educational experiments, and science-in-society work.", scopeNote: "Organizational records should be cross-checked against external or primary documentation before publication." },
+  { id: "C-QUESTIONS", slug: "unfinished-questions", name: "The Question Cabinet", description: "Problems Gordon proposed, revisited, or hoped collaborators and students would pursue.", scopeNote: "Questions are cataloged as questions—not retroactively promoted into projects, discoveries, or claims." },
+  { id: "C-ORAL", slug: "oral-history", name: "Dick in His Own Words", description: "Dated recollections and working remarks drawn from meeting notes, correspondence, and future recorded oral-history material.", scopeNote: "Quotations require source-level review; summaries should retain date and context." },
+  { id: "C-BOOKS", slug: "books", name: "Books & Intellectual Autobiography", description: "Published books, edited volumes, book projects, chapter drafts, and the long intellectual arcs they reveal.", scopeNote: "A book can link to chapters, correspondence, source literature, drafts, and later projects without collapsing those objects into one record." },
 ];
 
 export const sources: SourceLocation[] = [
-  { id: "S-MOCK", label: "Prototype source", sourceType: "MOCK", originalPath: "SAMPLE / NOT LINKED TO AN ARCHIVE", preservationNote: "No source file has been inspected. This is interface-only metadata." },
-  { id: "S-LOCAL", label: "External drive source", sourceType: "LOCAL_EXTERNAL_DRIVE", originalPath: "/Volumes/External/…", preservationNote: "Future source location. Originals are to be treated as read-only." },
-  { id: "S-GDRIVE", label: "Google Drive source", sourceType: "GOOGLE_DRIVE", originalPath: "DickGordonPapers/Laptop/…", sourceUrl: "https://drive.google.com/drive/folders/1qcth4x663nz1W4Asy1dRHjuuzbIgTsxj", preservationNote: "Future source location. Public links must be exposed only after item-level access review." },
+  { id: "S-NOTES", label: "Ather–Gordon meeting notes", sourceType: "CURATORIAL_NOTES", originalPath: "notes.txt · dated meetings and correspondence, 2024–2026", preservationNote: "Curatorial evidence supplied by Syed Hussain Ather. These notes document conversations and project context but are not substitutes for Gordon's original files; item-level claims remain subject to verification." },
+  { id: "S-LOCAL", label: "External drive source", sourceType: "LOCAL_EXTERNAL_DRIVE", originalPath: "/Volumes/External/…", preservationNote: "Prospective source location. Originals should be treated as read-only and inventoried before interpretation." },
+  { id: "S-GDRIVE", label: "Google Drive source", sourceType: "GOOGLE_DRIVE", originalPath: "DickGordonPapers/Laptop/…", sourceUrl: "https://drive.google.com/drive/folders/1qcth4x663nz1W4Asy1dRHjuuzbIgTsxj", preservationNote: "Prospective source location. Public exposure requires item-level provenance, rights, privacy, and access review." },
 ];
 
 export const works: Work[] = [
-  { id: "W-0001", title: "Working Notes on Mechanical Constraints in Early Development", creators: ["Richard Gordon (placeholder attribution)"], date: "c. 1998", type: "Research notebook", status: "Working material", topics: ["Embryogenesis", "Morphogenesis", "Cell mechanics"], abstract: "Demonstration record representing working notes on physical models of early development.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0002", title: "Draft Diagram Series: Cell State Transitions", creators: ["Creator unverified"], date: "Undated", type: "Illustration set", status: "Draft", topics: ["Embryogenesis", "Developmental biology"], abstract: "A fictional demonstration record used to test uncertain dates and creator attribution.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0003", title: "Seminar Outline: From Cell Sheet to Body Plan", creators: ["Richard Gordon (placeholder attribution)", "Contributor B (placeholder)"], date: "c. 2004", type: "Presentation", status: "Unpublished", topics: ["Embryogenesis", "Morphogenesis"], abstract: "Sample presentation metadata illustrating a possible co-created teaching or seminar object.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0004", title: "Questions Toward a Model of First Organization", creators: ["Richard Gordon (placeholder attribution)"], date: "c. 2011", type: "Manuscript", status: "Working draft", topics: ["Origin of Life", "Self-organization"], abstract: "Demonstration manuscript record for testing draft status and thematic relationships.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0005", title: "Collected Reference Notes: Prebiotic Boundaries", creators: ["Compiler unverified"], date: "2012–2014", type: "Reference notes", status: "Collected material", topics: ["Origin of Life", "Reference literature"], abstract: "Sample record deliberately framed as collected reference material rather than authored work.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0006", title: "Diatom Form: Comparative Plate Study", creators: ["Creator unverified"], date: "c. 2008", type: "Image collection", status: "Research material", topics: ["Diatoms", "Morphology"], abstract: "Fictional visual-study record for evaluating image-collection metadata.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0007", title: "Chapter Draft: Reading Diatom Architecture", creators: ["Richard Gordon (placeholder attribution)", "Coauthor D (placeholder)"], date: "c. 2016", type: "Book chapter", status: "Draft", topics: ["Diatoms", "Taxonomy"], abstract: "Sample coauthored chapter record; factual publication status has not been asserted.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0008", title: "Reconstruction Geometry Experiment Log", creators: ["Richard Gordon (placeholder attribution)"], date: "c. 1987", type: "Experiment log", status: "Working material", topics: ["Computed Tomography & Imaging", "Reconstruction"], abstract: "Demonstration record representing iterative notes from an imaging experiment.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0009", title: "Notebook: Sparse-View Reconstruction Tests", creators: ["Creator unverified"], date: "c. 1991", type: "Computational notebook", status: "Working material", topics: ["Computed Tomography & Imaging", "Mathematical Biology"], abstract: "Sample computational-artifact record. No code has been executed and no notebook content has been inspected.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0010", title: "Concept Memo: Imaging Pathways for Earlier Detection", creators: ["Richard Gordon (placeholder attribution)", "Clinical collaborator (placeholder)"], date: "c. 2019", type: "Concept memo", status: "Unpublished", topics: ["Breast Cancer", "Computed Tomography & Imaging"], abstract: "Fictional memo record demonstrating how translational research might be contextualized without overstating authorship.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0011", title: "Public Health Systems — Annotated Talk Outline", creators: ["Richard Gordon (placeholder attribution)"], date: "c. 2015", type: "Lecture notes", status: "Unpublished", topics: ["Public Health", "Science policy"], abstract: "Demonstration lecture record for testing public-health materials in the archive taxonomy.", attributionConfidence: "UNVERIFIED" },
-  { id: "W-0012", title: "Model Sketches for Coupled Biological Fields", creators: ["Creator unverified"], date: "Undated", type: "Mathematica notebook", status: "Working material", topics: ["Mathematical Biology", "Morphogenesis"], abstract: "Sample notebook record anticipating equations, code cells, and graphics without claiming that any such source has been located.", attributionConfidence: "UNVERIFIED" },
+  { id:"W-1001", title:"Books With Wings: Education Beyond the Laboratory", creators:["Richard Gordon and collaborators"], date:"Historical involvement; dates to verify", type:"Curatorial topic record", status:"Documented in correspondence; source files pending", topics:["Education & Outreach"], abstract:"A curatorial record for Gordon's involvement with Books With Wings, described in correspondence as work involving Canada and Afghanistan. Intended to gather organizational records, correspondence, photographs, and related evidence when located.", attributionConfidence:"PROVISIONAL" },
+  { id:"W-1002", title:"From ART and MART to Robotic X-Ray Vision", creators:["Richard Gordon"], date:"1970s–1980s and later reflections", type:"Intellectual-history pathway", status:"Evidence pathway", topics:["CT, ART & MART"], abstract:"A pathway linking Gordon's early algebraic reconstruction work, MART, limited-view reconstruction, deconvolution, and his 1985 robotic X-ray vision paper with later recollections and renewed CT research.", attributionConfidence:"VERIFIED" },
+  { id:"W-1003", title:"Ray-by-Ray Computed Tomography and Steerable X-Rays", creators:["Richard Gordon", "Syed Hussain Ather", "collaborators"], date:"2024–2026", type:"Late-career project dossier", status:"Active / manuscript and prototype history", topics:["Breast Imaging & RBYRCT", "CT, ART & MART", "Scientific Method & Working Practice"], abstract:"Dated meeting notes document an intensive late-career program around sparse and steerable X-ray acquisition, MART reconstruction, Janus-sphere concepts, matched-ray comparisons, adaptive acquisition, code validation, and translational breast imaging.", attributionConfidence:"VERIFIED" },
+  { id:"W-1004", title:"Differentiation Waves and the Hierarchical Genome", creators:["Richard Gordon", "collaborators"], date:"1990s–2020s", type:"Research program pathway", status:"Published work plus continuing questions", topics:["Development & Differentiation"], abstract:"A research pathway spanning differentiation waves, the hierarchical genome, cell-state splitting, embryonic mechanics, stem-cell development, and bioelectric questions in differentiation.", attributionConfidence:"VERIFIED" },
+  { id:"W-1005", title:"Origin of Life via Archaea and the Membrane-Raft Questions", creators:["Richard Gordon", "Savino Longo", "collaborators"], date:"2024–2026", type:"Research program dossier", status:"Published book plus active hypotheses", topics:["Origin of Life & Homochirality", "Unfinished Questions"], abstract:"A late-career origin-of-life pathway connecting Gordon's Archaea-first book work with shaped droplets, UV protection, membrane thickness, peptide anchors, hydrophobic mismatch, L/D peptides, raft formation, and homochirality.", attributionConfidence:"VERIFIED" },
+  { id:"W-1006", title:"Diatoms: Form, Motion, Cloaking and Light", creators:["Richard Gordon", "collaborators"], date:"Long-running research; dates vary", type:"Research theme dossier", status:"Mixed published and unfinished work", topics:["Diatoms", "Unfinished Questions"], abstract:"A thematic dossier for Gordon's diatom work: morphology and morphogenesis, aberrant Licmophora, Bacillaria movement, branching and sintering, diatom cloaking, and the question of whether colonial diatoms can behave as light pipes.", attributionConfidence:"PROVISIONAL" },
+  { id:"W-1007", title:"Charles Breder, Schooling Fish and Early Swarming Simulation", creators:["Richard Gordon", "Charles Breder"], date:"Historical; correspondence dates to verify", type:"Target archival collection", status:"Recollection documented; primary evidence sought", topics:["Patterns, Swarming & Biological Form", "Unfinished Questions"], abstract:"Gordon repeatedly recalled extensive correspondence with Charles Breder and an early simulation of schooling or swarming. The archive should prioritize locating the handwritten correspondence and any code, diagrams, outputs, or dated notes.", attributionConfidence:"PROVISIONAL" },
+  { id:"W-1008", title:"Unrolling the Snail", creators:["Richard Gordon and collaborators"], date:"2025 discussions", type:"Computational-method concept", status:"Unfinished / proposed", topics:["Patterns, Swarming & Biological Form", "Unfinished Questions", "Scientific Method & Working Practice"], abstract:"A proposed computational method for photographing a shell around its axis, selecting the surface nearest the camera, and transforming the observations into a two-dimensional map for testing pattern-formation hypotheses and injury recovery.", attributionConfidence:"PROVISIONAL" },
+  { id:"W-1009", title:"The Question Cabinet", creators:["Richard Gordon"], date:"2025–2026 notes", type:"Curatorial question collection", status:"Open questions", topics:["Unfinished Questions"], abstract:"A deliberately non-triumphal collection of research questions Gordon wanted pursued, including C. elegans lineages, atomic nuclei, peptide evolution, differentiation waves, square tilings, blinking-bulb graphs, cat patterns, snail shells, slag jamming, diatom cloaking, climate at life's origin, and mixed L/D peptide hydrophobicity.", attributionConfidence:"VERIFIED" },
+  { id:"W-1010", title:"How Dick Worked: A Scientific Practice Notebook", creators:["Curatorial synthesis from Gordon's remarks"], date:"2024–2026", type:"Curatorial interpretation", status:"Interpretive layer", topics:["Scientific Method & Working Practice"], abstract:"A transparent curatorial synthesis of recurring instructions in Gordon's meetings: reduce the problem, draw the geometry, build a simple test, compare fairly, write before everything is perfect, expose contradictions, ask specialists, and let failed tests change the model.", attributionConfidence:"PROVISIONAL" },
+  { id:"W-1011", title:"Books and Intellectual Autobiography", creators:["Richard Gordon", "editors and coauthors"], date:"Across career", type:"Bibliographic pathway", status:"Published and in-progress books", topics:["Education & Outreach", "Origin of Life & Homochirality", "Development & Differentiation", "Breast Imaging & RBYRCT"], abstract:"A book-centered pathway intended to connect The Hierarchical Genome and Differentiation Waves, Habitability of the Universe Before Earth, Origin of Life via Archaea, Oh Omnivore!, RBYRCT/STRX book work, and other verified volumes to their drafts, correspondence, and source materials.", attributionConfidence:"VERIFIED" },
+  { id:"W-1012", title:"Dick in His Own Words", creators:["Richard Gordon"], date:"Meeting recollections, 2024–2026", type:"Oral-history pathway", status:"Curatorial excerpts pending source review", topics:["Scientific Method & Working Practice", "Education & Outreach", "CT, ART & MART"], abstract:"A future source-linked oral-history layer for Gordon's recollections of early CT, long compute times, collaborators, students, publishing, fieldwork, education, and the scientific episodes that do not fit neatly into a bibliography.", attributionConfidence:"PROVISIONAL" },
+  { id:"W-1013", title:"Computed Tomography Instead of Calculus?", creators:["Richard Gordon"], date:"2025 recollection / proposal", type:"Educational idea", status:"Unfinished / proposed", topics:["Education & Outreach", "CT, ART & MART", "Unfinished Questions"], abstract:"A memorable educational proposal Gordon described: a high-school book using computed tomography as a route into mathematics, framed provocatively as replacing a conventional calculus requirement with CT.", attributionConfidence:"PROVISIONAL" },
 ];
 
-const archivalItems: ArchivalItem[] = works.map((work, index) => ({
-  id: `RG-P${String(index + 1).padStart(4, "0")}`,
-  workId: work.id,
-  sourceId: "S-MOCK",
-  collectionIds: work.status === "Collected material" ? ["C-COLLECTED"] : work.type.includes("notebook") || work.type === "Experiment log" ? ["C-WORKING", "C-COMPUTATION"] : work.status === "Draft" || work.status === "Working draft" ? ["C-WORKING", "C-PUBLICATION"] : ["C-WORKING"],
-  objectLabel: `${work.type} demonstration object`,
-  evidenceNote: "No archival evidence has been examined for this placeholder record.",
-  interpretationNote: "The title, date, relationship, and thematic placement are fictional and exist only to exercise the interface.",
-  relatedPeople: work.creators.map(name => name.replace(" (placeholder attribution)", "")),
-  relatedWorks: index === 0 ? ["RG-P0002", "RG-P0003"] : index === 7 ? ["RG-P0009", "RG-P0010"] : index > 0 ? [`RG-P${String(Math.max(1, index)).padStart(4, "0")}`] : [],
-  access: index === 5 || index === 9 ? "RESTRICTED" : index === 2 || index === 7 || index === 10 ? "PUBLIC" : "REVIEW REQUIRED",
-}));
+const itemDefs: Omit<ArchivalItem,"id">[] = [
+  { workId:"W-1001", sourceId:"S-NOTES", collectionIds:["C-EDU","C-ORAL"], objectLabel:"Curatorial topic", evidenceNote:"Correspondence preserved in the meeting notes explicitly mentions Gordon working with Books With Wings in Canada and Afghanistan.", interpretationNote:"Exact dates, organizational role, duration, participants, and surviving primary materials still require source-level verification.", relatedPeople:["Richard (Dick) Gordon","Syed Hussain Ather"], relatedWorks:["RG-C1011","RG-C1012","RG-C1013"], access:"REVIEW REQUIRED" },
+  { workId:"W-1002", sourceId:"S-NOTES", collectionIds:["C-CT","C-BOOKS","C-ORAL"], objectLabel:"Intellectual-history pathway", evidenceNote:"Meeting notes repeatedly discuss MART, limited-view reconstruction, deconvolution, robotic X-ray vision, and Gordon's own published CT history.", interpretationNote:"A full historical narrative should be anchored to original papers, patents, correspondence, and dated institutional records—not recollection alone.", relatedPeople:["Richard (Dick) Gordon"], relatedWorks:["RG-C1003","RG-C1012","RG-C1013"], access:"PUBLIC" },
+  { workId:"W-1003", sourceId:"S-NOTES", collectionIds:["C-CT","C-ORAL"], objectLabel:"Project dossier", evidenceNote:"Dated 2024–2026 meetings record technical decisions, algorithms, collaborators, manuscript work, simulation plans, and repeated code-validation discussions.", interpretationNote:"Specific scientific performance claims must be tied to reproducible code, outputs, manuscripts, or publications before being presented as findings.", relatedPeople:["Richard (Dick) Gordon","Syed Hussain Ather","Mohammad Majid al-Rifaie","Alexander Konovalov","Vitaly Vlasov"], relatedWorks:["RG-C1002","RG-C1010"], access:"REVIEW REQUIRED" },
+  { workId:"W-1004", sourceId:"S-NOTES", collectionIds:["C-DEV","C-BOOKS"], objectLabel:"Research-program pathway", evidenceNote:"The notes cite Gordon's published work on the hierarchical genome, cell-state splitting, differentiation waves, stem-cell morphogenesis, and continuing bioelectric questions.", interpretationNote:"The archive should distinguish Gordon's hypotheses and critiques from subsequent consensus or independent validation.", relatedPeople:["Richard (Dick) Gordon","Kai Lu"], relatedWorks:["RG-C1011"], access:"PUBLIC" },
+  { workId:"W-1005", sourceId:"S-NOTES", collectionIds:["C-OOL","C-QUESTIONS","C-BOOKS"], objectLabel:"Research-program dossier", evidenceNote:"Meeting notes document Gordon's 2024 Origin of Life via Archaea volume and later collaborations on peptide anchors, membranes, hydrophobic mismatch, chirality, and raft formation.", interpretationNote:"Late-stage origin-of-life concepts are often exploratory and should be labeled as hypotheses unless supported by published or experimental evidence.", relatedPeople:["Richard (Dick) Gordon","Savino Longo","Joseph Seckbach","Syed Hussain Ather"], relatedWorks:["RG-C1009","RG-C1011"], access:"REVIEW REQUIRED" },
+  { workId:"W-1006", sourceId:"S-NOTES", collectionIds:["C-DIATOM","C-QUESTIONS"], objectLabel:"Research-theme dossier", evidenceNote:"Diatom topics recur throughout the notes, including morphology, Bacillaria behavior, aberrant forms, cloaking, branching, and light-pipe questions.", interpretationNote:"Individual ideas vary greatly in maturity; each should be linked to its own primary evidence and status.", relatedPeople:["Richard (Dick) Gordon"], relatedWorks:["RG-C1009"], access:"REVIEW REQUIRED" },
+  { workId:"W-1007", sourceId:"S-NOTES", collectionIds:["C-BREDER","C-QUESTIONS","C-ORAL"], objectLabel:"Target archival collection", evidenceNote:"Gordon explicitly asked to recover handwritten correspondence with Charles Breder and described their schooling-fish/swarming simulation in multiple meetings.", interpretationNote:"The phrase 'first simulation of swarming' should remain a research question or recollection until dated primary materials and historical comparison support it.", relatedPeople:["Richard (Dick) Gordon","Charles Breder"], relatedWorks:["RG-C1009","RG-C1012"], access:"REVIEW REQUIRED" },
+  { workId:"W-1008", sourceId:"S-NOTES", collectionIds:["C-QUESTIONS","C-ORAL"], objectLabel:"Proposed computational method", evidenceNote:"A March 2025 meeting records a concrete method for photographing, mosaicing, and digitally unrolling snail shells to compare observed patterns and injury recovery.", interpretationNote:"This is preserved as a proposed method, not as evidence that the full experiment or software was completed.", relatedPeople:["Richard (Dick) Gordon","Syed Hussain Ather"], relatedWorks:["RG-C1009","RG-C1010"], access:"REVIEW REQUIRED" },
+  { workId:"W-1009", sourceId:"S-NOTES", collectionIds:["C-QUESTIONS"], objectLabel:"Question collection", evidenceNote:"The notes preserve a numbered list of more than twenty research problems Gordon said might interest collaborators.", interpretationNote:"Cataloging a question does not imply that Gordon originated every underlying scientific problem or completed the proposed work.", relatedPeople:["Richard (Dick) Gordon","Syed Hussain Ather"], relatedWorks:["RG-C1005","RG-C1006","RG-C1007","RG-C1008","RG-C1013"], access:"PUBLIC" },
+  { workId:"W-1010", sourceId:"S-NOTES", collectionIds:["C-ORAL"], objectLabel:"Curatorial synthesis", evidenceNote:"Across many meetings Gordon repeatedly asked for simple 2-D tests, geometry sketches, matched comparisons, explicit code checks, manuscript-first thinking, and specialist review.", interpretationNote:"This record is intentionally interpretive. It should link back to dated quotations and examples rather than being presented as Gordon's formal philosophy of science.", relatedPeople:["Richard (Dick) Gordon","Syed Hussain Ather","Mohammad Majid al-Rifaie"], relatedWorks:["RG-C1003","RG-C1008","RG-C1012"], access:"PUBLIC" },
+  { workId:"W-1011", sourceId:"S-NOTES", collectionIds:["C-BOOKS"], objectLabel:"Bibliographic pathway", evidenceNote:"The notes reference multiple Gordon books and book projects, including The Hierarchical Genome and Differentiation Waves, Habitability of the Universe Before Earth, Origin of Life via Archaea, Oh Omnivore!, and RBYRCT/STRX book work.", interpretationNote:"The final bibliography should be generated from verified title pages, publisher metadata, or authoritative bibliographic records.", relatedPeople:["Richard (Dick) Gordon","Joseph Seckbach","Syed Hussain Ather"], relatedWorks:["RG-C1004","RG-C1005","RG-C1001"], access:"PUBLIC" },
+  { workId:"W-1012", sourceId:"S-NOTES", collectionIds:["C-ORAL"], objectLabel:"Oral-history pathway", evidenceNote:"The notes contain numerous first-person recollections by Gordon about early CT, computing, collaborators, students, publishing, fieldwork, education, and institutional history.", interpretationNote:"Direct quotations should be checked against recordings or correspondence where available; paraphrases should retain dates and context.", relatedPeople:["Richard (Dick) Gordon","Syed Hussain Ather"], relatedWorks:["RG-C1001","RG-C1002","RG-C1007","RG-C1010"], access:"REVIEW REQUIRED" },
+  { workId:"W-1013", sourceId:"S-NOTES", collectionIds:["C-EDU","C-QUESTIONS","C-CT"], objectLabel:"Educational idea", evidenceNote:"A 2025 meeting note records Gordon's idea for a high-school book intended to make computed tomography a central mathematical teaching vehicle.", interpretationNote:"The archive should present this as a memorable proposal unless a manuscript, outline, correspondence, or publication is located.", relatedPeople:["Richard (Dick) Gordon","Syed Hussain Ather"], relatedWorks:["RG-C1001","RG-C1002","RG-C1009"], access:"PUBLIC" },
+];
 
-export const records: ArchiveRecord[] = archivalItems.map(item => {
-  const work = works.find(candidate => candidate.id === item.workId)!;
-  const source = sources.find(candidate => candidate.id === item.sourceId)!;
-  return {
-    id: item.id,
-    workId: item.workId,
-    title: work.title,
-    creators: work.creators,
-    date: work.date,
-    type: work.type,
-    status: work.status,
-    topics: work.topics,
-    description: work.abstract,
-    evidenceNote: item.evidenceNote,
-    interpretationNote: item.interpretationNote,
-    provenance: source.preservationNote,
-    originalSource: source.originalPath,
-    sourceType: source.sourceType,
-    relatedPeople: item.relatedPeople,
-    relatedWorks: item.relatedWorks,
-    collectionIds: item.collectionIds,
-    access: item.access,
-    attributionConfidence: work.attributionConfidence,
-  };
-});
+const archivalItems: ArchivalItem[] = itemDefs.map((item,index)=>({id:`RG-C${String(1001+index)}`,...item}));
+export const records: ArchiveRecord[] = archivalItems.map(item=>{ const work=works.find(w=>w.id===item.workId)!; const source=sources.find(s=>s.id===item.sourceId)!; return { id:item.id, workId:item.workId, title:work.title, creators:work.creators, date:work.date, type:work.type, status:work.status, topics:work.topics, description:work.abstract, evidenceNote:item.evidenceNote, interpretationNote:item.interpretationNote, provenance:source.preservationNote, originalSource:source.originalPath, sourceType:source.sourceType, relatedPeople:item.relatedPeople, relatedWorks:item.relatedWorks, collectionIds:item.collectionIds, access:item.access, attributionConfidence:work.attributionConfidence }; });
 
 export const timeline = [
-  { year: "1960s–70s", title: "Foundational questions", text: "Placeholder period for early intellectual formation and work in biological organization." },
-  { year: "1980s", title: "Imaging and reconstruction", text: "Sample grouping for computed-tomography experiments, methods, and collaborations." },
-  { year: "1990s", title: "Mechanics of development", text: "Sample grouping for embryogenesis, cell behavior, and morphogenesis materials." },
-  { year: "2000s", title: "Diatoms and living form", text: "Sample period connecting morphology, taxonomy, and comparative studies." },
-  { year: "2010s", title: "Origins, systems, and translation", text: "Prototype grouping for origin-of-life, public-health, and imaging-related work." },
-  { year: "2020s", title: "Late collaborations and unfinished work", text: "Reserved for carefully reviewed late-career projects, manuscripts, and collaborations." },
+  { year:"1970s–1980s", title:"Algebraic reconstruction and early CT", text:"Gordon's CT legacy includes foundational algebraic reconstruction work, MART and related reconstruction questions, and later reflections on the computational limits and possibilities of early medical imaging." },
+  { year:"1980s–1990s", title:"Robotic X-ray vision, limited views and deconvolution", text:"Imaging work expands into robotic X-ray vision, limited-view reconstruction, locality, and restoration/deconvolution problems that later reappear in RBYRCT discussions." },
+  { year:"1990s–2000s", title:"Differentiation waves and the hierarchical genome", text:"A major developmental-biology program centers on differentiation waves, hierarchical genomic control, embryonic form, stem-cell states, and physical or bioelectric mechanisms of differentiation." },
+  { year:"2000s–2020s", title:"Diatoms, morphogenesis and biological form", text:"Long-running interests in diatoms, pattern formation, morphology, motion, and biological architecture continue alongside broader mathematical-biology questions." },
+  { year:"2010s–2020s", title:"Astrobiology and origins of life", text:"Books and collaborations address habitability, Archaea-first scenarios, shaped droplets, membranes, chirality, and the physical organization of early life." },
+  { year:"2024–2026", title:"RBYRCT, steerable X-rays and adaptive imaging", text:"An intensive late-career collaboration develops ray-by-ray CT concepts, Janus-sphere steering, MART-based reconstruction, simulation pipelines, and breast-imaging applications." },
+  { year:"2024–2026", title:"Question cabinet and oral-history window", text:"Dated meetings preserve a remarkable stream of unfinished problems, recollections, educational ideas, collaborator stories, and working methods that deserve preservation alongside formal publications." },
 ];
 
-export function getCollectionNames(ids: string[]) {
-  return ids.map(id => collections.find(collection => collection.id === id)?.name).filter(Boolean) as string[];
-}
+export function getCollectionNames(ids:string[]){ return ids.map(id=>collections.find(c=>c.id===id)?.name).filter(Boolean) as string[] }

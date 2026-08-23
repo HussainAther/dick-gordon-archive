@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./archive-site.css";
 
-const title = "Remembering Dr. Richard Gordon | Digital Archive";
+const title = "Richard Gordon Digital Archive | Curatorial V4";
 const description = "A memorial and evolving scholarly archive preserving the scientific work, collaborations, and intellectual legacy of Dr. Richard \"Dick\" Gordon.";
 
 export const metadata: Metadata = {

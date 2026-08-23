@@ -1,43 +1,37 @@
-# Remembering Dr. Richard Gordon — Digital Archive
+# Richard Gordon Digital Archive — Curatorial V5
 
-A lightweight memorial and evolving scholarly digital archive for Dr. Richard "Dick" Gordon.
+This build replaces the earlier fictional demonstration catalog with a notes-grounded curatorial evidence layer derived from dated Ather–Gordon meeting notes and correspondence context (2024–2026).
 
-This repository is prepared for **GitHub Pages** under the GitHub account **HussainAther**.
+## Added in V5
 
-Expected public URL after deployment:
+- Books With Wings / Education & Outreach
+- CT, ART & MART as a long intellectual-history pathway
+- Breast Imaging & RBYRCT late-career project dossier
+- Differentiation Waves & Hierarchical Genome
+- Origin of Life & Homochirality
+- Diatoms as a richer research program
+- Charles Breder & Schooling Fish target collection
+- Patterns, Swarming & Biological Form, including “Unrolling the Snail”
+- The Question Cabinet / Unfinished Questions
+- How Dick Worked / Scientific Method & Working Practice
+- Dick in His Own Words / oral-history pathway
+- Books & Intellectual Autobiography
+- Computed Tomography Instead of Calculus? educational idea
+- Real collaborator network entries supported by the supplied notes
+- Updated Research, Collections, People, Timeline, Publications, Explore, work-detail pages, and Gordon Map
 
-`https://hussainather.github.io/richard-gordon-archive/`
+## Evidence rule
 
-## Current status
+The current catalog records are **curatorial evidence records**, not item-level descriptions of Gordon’s original files. Meeting notes can establish that a conversation, recollection, project, or proposed question was documented, but they do not replace original correspondence, manuscripts, code, photographs, notebooks, or publication records.
 
-V4 remains a design and information-architecture prototype.
+Every record therefore distinguishes:
 
-- No real archival source files are bundled.
-- No Google Drive connection is included.
-- No database, OCR, embeddings, or bulk ingestion exists.
-- Demonstration catalog records are intentionally fictional placeholders.
-- The homepage is now a memorial-first entry point: **Remembering Dr. Richard Gordon**.
+1. what the supplied notes establish;
+2. what remains interpretation or requires primary-source verification;
+3. access/review status.
 
-## Local preview
+## Validation
 
-Only when you want to preview locally:
+`tsc --noEmit` passes with no TypeScript errors.
 
-```bash
-npm install
-npm run dev
-```
-
-Then open `http://localhost:3000`.
-
-## GitHub Pages deployment
-
-1. Create a GitHub repository named `richard-gordon-archive` under `HussainAther`.
-2. Push this project to the `main` branch.
-3. In GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-4. The included workflow `.github/workflows/deploy-pages.yml` builds the static export and publishes `out/`.
-
-The Next.js configuration automatically uses `/richard-gordon-archive` as the base path during GitHub Actions builds while keeping local development at `/`.
-
-## Archive principle
-
-The public website is a descriptive and interpretive layer. Preserved originals remain authoritative and should stay outside this repository.
+A full `next build` could not be completed in the offline packaging environment because Next.js attempted to download its platform SWC binary from npm. The failure was network-related, not a TypeScript compilation error.
