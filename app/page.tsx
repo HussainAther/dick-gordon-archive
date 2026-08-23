@@ -35,13 +35,12 @@ export default function Home() {
 
       <div className="hero-portrait">
         <div className="portrait-frame">
-          <Image
-            src="/images/richard-gordon-portrait.jpeg"
-            alt='Portrait of Dr. Richard "Dick" Gordon'
-            width={640}
-            height={640}
-            priority
-            className="portrait-image"
+        <Image
+           src={`${basePath}/images/richard-gordon-portrait.jpeg`}
+           alt='Portrait of Dr. Richard "Dick" Gordon'
+           width={668}
+           height={700}
+           className="portrait-image"
           />
         </div>
         <div className="portrait-caption">
