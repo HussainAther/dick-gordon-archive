@@ -36,7 +36,7 @@ export default function Home() {
       <div className="hero-portrait">
         <div className="portrait-frame">
         <Image
-           src="/images/richard-gordon-portrait.jpeg"
+           src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/richard-gordon-portrait.jpeg`}
            alt='Portrait of Dr. Richard "Dick" Gordon'
            width={668}
            height={700}
